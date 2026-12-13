@@ -160,10 +160,10 @@ extern "C" void develop(int w,int h,const float* vars,const u8* base,const float
             float visorIncidence=1.f-s(82.f,126.f,y)*s(207.f,195.f,y)*s(458.f,499.f,x)*.64f;
             filmLight+=q*reflectance*visorIncidence+.195f*edgeFalloff+.039f*bleed[p+2];
             filmLight+=stripe*.038f*arc;
-            if(x>390 && x<461 && y>154 && y<193){
-                float ex=len(x-408.8f,y-164.8f);
-                float ey=len(x-450.13f,y-176.5f);
-                filmLight+=max(bell(ex/(.34f+arc*.697f)),.83f*bell(ey/(.3f+arc*.51f)))*L*1.44f;
+            if(vars[15]>0.f && (fabsf(y-vars[12])<12.f || fabsf(y-vars[14])<12.f)){
+                float ex=len(x-vars[11],y-vars[12]);
+                float ey=len(x-vars[13],y-vars[14]);
+                filmLight+=max(bell(ex/(.34f+arc*.697f)),.83f*bell(ey/(.3f+arc*.51f)))*L*1.44f*vars[15];
             }
             // Sunlight travels along the top edge of the handrail first.
             float top=y-(608.f-.111f*(x-640.f));
