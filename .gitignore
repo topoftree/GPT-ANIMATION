@@ -1,4 +1,5 @@
 .venv/
+/expression-demo/
 __pycache__/
 *.py[cod]
 *.so

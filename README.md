@@ -2,6 +2,8 @@
 
 **Rendering, cinematic lighting and selective character performance for hand-drawn cel animation in Blender, developed with GPT-6.3.**
 
+[Expression library v1](#reuse-a-performance) · [Blender sidebar](pipelines/performance/README.md#blender-expressions-sidebar) · [Changelog](CHANGELOG.md)
+
 ![A pilot in an orange pressure suit stands beside a sunlit rail against black space.](docs/screenshots/sunward.jpg)
 
 *Sunward III.* A thin reflection crosses the visor. The face stays in two clean tones, and the ink holds along the helmet rim.
@@ -36,12 +38,31 @@ The [performance module](pipelines/performance/) turns sparse direction into 32 
 
 The screenshots illustrate the production workflow. The rigs, models, shot scores and full-resolution production files remain private. The checks below use synthetic inputs.
 
+### Reuse a performance
+
+The **expression library v1** saves a pose or a timed clip once and recalls it in other shots of the same character and view. For example, a character can raise a brow and blink while looking left, then repeat both beats more slowly while looking right. The second shot keeps its own gaze, pupil response and body motion.
+
+Try the [sample take](examples/expressions/take.json) and [second shot](examples/expressions/shot.json) from the repository root with Python 3.12. The example uses the standard library and writes new files under `expression-demo/`. Choose a fresh output directory on subsequent runs.
+
+```sh
+python3 -m pipelines.performance.library init expression-demo/empty.json --character demo --view front
+python3 -m pipelines.performance.library capture expression-demo/empty.json examples/expressions/take.json expression-demo/lift.json --name lift --start 5 --channels inside upper
+python3 -m pipelines.performance.library capture expression-demo/lift.json examples/expressions/take.json expression-demo/library.json --name blink --start 8 --end 14 --channels blink
+python3 -m pipelines.performance.library compose expression-demo/library.json examples/expressions/shot.json expression-demo/score.json
+python3 -m pipelines.performance expression-demo/score.json expression-demo/sheet.json --edition demo-v1
+```
+
+Open `expression-demo/sheet.json`. At frame 7 the brow reaches 75% of its original lift. At frame 12 the eyes close. All 24 frames retain the second shot's `gaze_x` of 0.25 and `pitch` of −1 degree.
+
+For Blender 4.3, run `python3 -m pipelines.performance.build_addon GPT-Expressions-v1.zip` and install that ZIP from disk. The [sidebar walkthrough](pipelines/performance/README.md#blender-expressions-sidebar) covers the demo controls, saving a take and applying it to a new Action. The [Python API guide](pipelines/performance/README.md#reuse-an-expression-in-another-shot) covers channel masks, timing and hand corrections.
+
 ## Public tools
 
 | Pipeline | Input | Output |
 | --- | --- | --- |
 | [Ink](pipelines/ink/ink.py) | One multilayer EXR with color, depth and normals | A transparent PNG with outlines, stepped shading and paper grain |
 | [Performance](pipelines/performance/) | Sparse JSON control tracks or sampled motion | Exposure IDs, pose values and optional Blender controls |
+| [Expression library](pipelines/performance/library.py) | A source performance and shot cues | Reusable JSON assets, a directed score or a new Blender Action |
 | [First Light](pipelines/first_light/) | A base plate, optional keyed drawings and an RGBA light pass per frame | A fixed-camera lighting sequence and a silent H.264 master |
 | [Ingress](pipelines/ingress/) | A still plate, an RGB light pass per frame and your own audio for the sound mix | A moving optical composite with sound and a silent master |
 
@@ -53,6 +74,7 @@ The tested environment is Linux with Python 3.12, g++ with C++17 and OpenMP supp
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m unittest pipelines.performance.test_library
 python check_pipeline.py
 ```
 

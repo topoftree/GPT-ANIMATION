@@ -1,0 +1,20 @@
+{
+  "name": "Second shot",
+  "character": "demo",
+  "view": "front",
+  "fps": 24,
+  "frames": 24,
+  "base": {
+    "tracks": {
+      "gaze_x": [[1, 0.25]],
+      "pitch": [[1, -1]]
+    }
+  },
+  "cues": [
+    {"at": 3, "pose": "lift", "weight": 0.75, "fade": 5, "step": 2},
+    {"at": 9, "clip": "blink", "duration": 10}
+  ],
+  "overrides": [
+    {"at": 20, "values": {"inside": 0.2}}
+  ]
+}

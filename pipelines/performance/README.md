@@ -88,3 +88,84 @@ python pipelines/first_light/print_film.py --cache light/Cache --sheet light/Cac
 ```
 
 Full-frame PNGs use the final EXR resolution. For a left-side crop, keep the full height and original pixel scale. Set `--overlap` to the number of rightmost crop pixels to feather into the base, default 48. If the light passes are cropped too, pass `--field` with the directory of matching full-frame EXRs. Omit `--sheet` to use the original static workflow.
+
+## Reuse an expression in another shot
+
+The [library module](library.py) stores a pose or a clip as absolute weights after direction.
+A cue acts on selected facial controls. Gaze, pupil and all 15 body controls stay with the shot.
+The module uses only the Python standard library.
+
+```python
+from pipelines.performance import bake, library
+
+assets = library.empty("demo", "front", fps=24)
+take = bake({"frames": 12, "tracks": {
+    "knit": [[1, .6]], "blink": [[1, 0], [3, 1], [5, 1], [8, 0]]
+}})
+library.capture(assets, "worry", take, 1, channels=["knit"])
+library.capture(assets, "blink", take, 1, 8, channels=["blink"])
+library.save(assets, "expressions.json")
+score = library.compose(assets, {
+    "character": "demo", "view": "front", "fps": 24, "frames": 24,
+    "base": {"tracks": {"gaze_x": [[1, .25]]}},
+    "cues": [
+        {"at": 1, "pose": "worry", "weight": .75, "fade": 5, "step": 2},
+        {"at": 6, "clip": "blink", "duration": 10}
+    ],
+    "overrides": [{"at": 18, "values": {"knit": .4}}]
+})
+frames = bake(score)
+assert frames[-1]["gaze_x"] == .25 and frames[-1]["knit"] == .45
+```
+
+- Capture uses inclusive, one-based frame ranges. Omit the end for a pose. For a clip, choose channels explicitly to include blink or tremor. These events always release.
+- Supply cues in frame order. Later entries blend over earlier entries. A pose holds through the end unless given a duration. A clip returns control to its underlying animation on exit unless captured with `hold=True`. Concurrent temporary cues on the same channel are rejected.
+- `weight` runs from 0 to 1. `fade` includes the first and last exposures. `step` controls the fade cadence. Clip duration remaps key offsets onto integer frames and rejects collapsed keys. Every exposure is stepped.
+- Add `channels` to limit a cue to a subset of its stored controls. Single-frame `overrides` take priority. Rebuild the character's contact shapes and drawing corrections after editing timing.
+- The output is an ordinary directed score with all 32 raw tracks. Smoothing and secondary gain are disabled. Character, view and frame rate must match.
+
+### Command line
+
+The [complete two-shot example](../../README.md#reuse-a-performance) includes a source score and a cue file. Run each command from the repository root. Each command creates a new output file and refuses to overwrite an existing file.
+
+| Operation | Inputs | Result |
+| --- | --- | --- |
+| `init` | Output path, `--character`, `--view`, optional `--fps` (default 24) | A new empty library |
+| `capture` | Library, source score, output path, `--name`, `--start`, optional `--end`, `--channels` and `--hold` | A copy of the library with the new asset |
+| `compose` | Library, shot and output path | A directed score for `python -m pipelines.performance` |
+
+The [shot file](../../examples/expressions/shot.json) names the character, view, integer fps and frame count. Put the destination's existing score in `base`, list new expressions in `cues` and reserve `overrides` for single-frame adjustments. A cue needs `at` plus either `pose` or `clip`. If two cues share a frame, their list order determines the blend. Start with a full-strength pose and layer a smaller change on top.
+
+| Control group | How to reuse it |
+| --- | --- |
+| Lids, brows and mouth | Capture defaults to all 12 pose controls. Use `--channels inside upper` to store a partial pose. |
+| Blink and tremor | Give the clip an inclusive end frame and explicitly select `blink` or `tremor`. |
+| Gaze and pupil | Set `gaze_x`, `gaze_y` and `pupil` in the destination score. |
+| Body and secondary motion | Keep these 15 controls on the destination score. |
+
+## Blender Expressions sidebar
+
+Build the ZIP using Python's standard library from the repository root. The builder includes the adapter, expression compiler, license and a synthetic take. It requires a new output path.
+
+```sh
+python3 -m pipelines.performance.build_addon GPT-Expressions-v1.zip
+```
+
+1. In Blender 4.3, open **Edit → Preferences → Add-ons**, choose **Install from Disk** in the dropdown and select the ZIP. Enable **GPT-ANIMATION Expressions**. In the 3D Viewport press **N** and open **Expressions**.
+2. Set the scene to 24 fps and frames 1–24. Leave **Character** as `demo` and **View** as `front`. Choose a writable absolute path ending in `.json` for **Library**. The first capture creates this file. To use an existing library, match its character, view and frame rate and click **Load Library**.
+3. Click **Demo Control**. The selected Empty has 32 animated custom properties. Inspect them in the Dope Sheet or Object Properties. At frame 5 select **Current pose**, enter `lift` in **Save as**, then click **Save to Library**. Choose **Blink**, set frames 8–14, enter `blink` and save again. Each save adds a unique entry to the external file. Blender Undo does not roll back file writes.
+4. Click **New Control** to create a second, neutral Empty. At frame 3 select the `lift` pose. Set **Weight** to 0.75, **Fade** to 5 and **Step** to 2. Click **Apply at Current Frame**. At frame 9 select the `blink` clip. Set weight to 1, fade to 1 and **Duration** to 10, then apply again. Scrub to frame 12 to check the closed eyes on the `blink` control.
+5. Each application assigns a copy of the Action to the selected controller. The previous Action is kept with a fake user so you can select it again in the Action Editor. Existing shape key drivers keep pointing to the same controller.
+
+**Full selection** uses the asset's stored channels on playback. Lids, brows and mouth restrict the operation to that group. Select **Full selection** for a blink, tremor or custom subset. Duration 0 keeps the original clip length or holds a pose. **Timed expression** records the selected pose channels as a clip.
+
+The sidebar works on the [performance controller](blender.py). Connect a character's shape keys as described in [Bind a Blender scene](#bind-a-blender-scene) to see the facial geometry move. The demo creates controls only. Use editable stepped keyframes on the active Action, with frame numbers from 1 through the scene end. Apply rig-specific corrections and refresh the exposure sheet after changing the performance.
+
+## Verify the library
+
+The first check uses the standard library. The optional second check builds a temporary add-on, registers it in a background Blender process, captures both assets and checks the new Action and the preserved original.
+
+```sh
+python3 -m unittest pipelines.performance.test_library
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P pipelines/performance/check_addon.py
+```
