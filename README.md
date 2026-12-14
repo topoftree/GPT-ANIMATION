@@ -2,7 +2,11 @@
 
 **Rendering, cinematic lighting and selective character performance for hand-drawn cel animation in Blender, developed with GPT-6.3.**
 
-Imagine a close-up of a pilot as the sun clears the edge of a space station. A thin reflection crosses the visor. The face stays in two clean tones, the ink holds along the helmet rim, and only then does the light bloom across the frame. That balance between graphic clarity and the behavior of light is the goal of GPT-ANIMATION.
+![A pilot in an orange pressure suit stands beside a sunlit rail against black space.](docs/screenshots/sunward.jpg)
+
+*Sunward III.* A thin reflection crosses the visor. The face stays in two clean tones, and the ink holds along the helmet rim.
+
+I used **Midjourney** for concept art and keyframe studies to explore the character design, color palette and lighting. I developed the rendering pipeline with **GPT-6.3** and used **Blender** to stage the shots and render the lighting passes.
 
 ## From Blender passes to a finished shot
 
@@ -11,11 +15,26 @@ Blender supplies the geometry, camera and lighting passes. The Python and C++ co
 - **Ink and cel shading.** Ink finds silhouettes and creases from alpha, depth, surface normals and changes in brightness. It groups tones into distinct shapes, then adds hatching, paper texture and fine grain. Artists can adjust line weight for a close-up or a distant subject.
 - **Cinematic light and shadow.** First Light combines a fixed plate or a sequence of held drawings with a moving light pass. Paint, metal and glass respond separately, so a reflection can flare while the surrounding shadows stay legible. Ingress adds camera movement, keeping the plate and the reflection aligned through a push-in.
 
+### Ingress
+
+![Four Blender previews of the pilot as a small reflection on the visor grows into a blue-white flare.](docs/screenshots/ingress-composite.jpg)
+
+*Blender composite preview.* Follow the reflection across the visor. As the camera moves closer, the highlight grows bright enough to obscure the pilot’s eye while the ink lines on the suit stay sharp.
+
+| RGB lighting pass | Final flare |
+| --- | --- |
+| ![Six views of the light pass with red and green highlights on the suit and helmet and a blue reflection on the visor.](docs/screenshots/ingress-light.jpg) | ![Nine consecutive frames in which the visor flare expands until the image holds on white.](docs/screenshots/ingress-flare.jpg) |
+| Red records diffuse light, green picks out polished edges and blue isolates the reflection on the glass. | In frames 103–111, the compositor spreads the glint into rays until the frame turns white. |
+
 ## Character performance
 
 The [performance module](pipelines/performance/) turns sparse direction into 32 channels of stepped facial and body animation. Keep the gaze on a fixed target as the head turns, tighten the jaw independently of the cheek and time the elbow to follow the upper arm. A held expression can share a drawing across multiple frames while light and reflections continue at full speed. Use the optional Blender adapter to drive your own shape keys and check that the paint and lighting scenes agree.
 
-Production rigs, models, shot scores and rendered media stay private. The checks below use synthetic inputs.
+![First Light takes A, B and C at frames 12, 44, 60, 79 and 88, showing changes in the pilot's eyelids, gaze and mouth.](docs/screenshots/first-light-performance.jpg)
+
+*First Light.* Read down each column to compare three takes. At frame 12, the pilot’s eyes are open in A and closed in B and C. At frame 79, notice how the lips part in B.
+
+The screenshots illustrate the production workflow. The rigs, models, shot scores and full-resolution production files remain private. The checks below use synthetic inputs.
 
 ## Public tools
 
@@ -71,5 +90,7 @@ The Ingress encoder takes a user-supplied audio track and writes both `Ingress.m
 ## License and credits
 
 The standalone source is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). See its permitted purposes and notice requirements before reuse. It grants no general permission for commercial use. Third-party dependencies retain their own terms.
+
+The original artwork in the screenshots is credited to **topoftree** and shared under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) to the extent the creator holds the relevant rights. Third-party designs and characters are excluded.
 
 This project grew out of independent, unofficial animation studies inspired by Katsuhiro Otomo’s *Orbital Era*. The original creators and rights holders have no affiliation with this project and have not endorsed it. All rights in the original work, characters and designs remain with their respective holders. The software license grants no rights in earlier artwork, models, films, audio or production archives.
