@@ -1,6 +1,6 @@
 """Optional Blender 4.3 adapter. Create independent controls without changing existing animation."""
 
-from .acting import ALL, BODY, LIMITS
+from .acting import ALL, BODY, EXTENDED, LIMITS
 
 
 def controller(scenes, poses, name="Performance"):
@@ -18,7 +18,7 @@ def controller(scenes, poses, name="Performance"):
         control.id_properties_ui(key).update(min=float(lo), max=float(hi))
         last = None
         for f, pose in enumerate(poses, 1):
-            value = float(pose[key])
+            value = float(pose.get(key, 0.0) if key in EXTENDED else pose[key])
             if value == last:
                 continue
             control[key] = value
@@ -57,6 +57,10 @@ def export_action(control, frames):
     raw = {}
     for key in ALL:
         curve = channels.find(f'["{key}"]')
+        if curve is None and key in EXTENDED and key not in control:
+            continue  # Projects built with the original 27-channel controller.
+        if curve is None:
+            raise ValueError(f"Missing animation curve for {key}")
         raw[key] = [round(float(curve.evaluate(t)), 5) for t in range(1, frames + 1)]
     return dict(frames=frames, raw=raw, protect=list(range(1, frames + 1)), median_radius=0)
 
@@ -85,7 +89,9 @@ def exposures(scene, control, chart, *, paint=False):
         scene.frame_set(i)
         evaluated = control.evaluated_get(graph)
         for k in ALL:
-            if round(float(evaluated[k]), 5) != row["pose"][k]:
+            actual = evaluated.get(k, 0.0) if k in EXTENDED else evaluated[k]
+            wanted = row["pose"].get(k, 0.0) if k in EXTENDED else row["pose"][k]
+            if round(float(actual), 5) != wanted:
                 raise ValueError(f"Stale exposure sheet at frame {i}, channel {k}")
         seen[cel] = row["pose"]
         yield i, cel

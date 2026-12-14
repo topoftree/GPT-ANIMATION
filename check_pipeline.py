@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 import OpenEXR
 
-from pipelines.performance import ALL, denoise, sheet
+from pipelines.performance import ALL, denoise, fixed_gaze, sheet
 
 ROOT = Path(__file__).resolve().parent / "pipelines"
 
@@ -44,6 +44,19 @@ def check_performance():
     assert rows["12"]["pose"]["knit"] > 0 and rows["12"]["pose"]["uneven"] == 0
     assert denoise([0, 1, 0, 1, 0], [1, 2, 5], 0.05) == [0, 1, 1, 0, 0]
     assert sheet({"frames": 1}, "smoke")["frames"]["1"]["cel"] == rows["1"]["cel"]
+    assert rows["1"]["cel"] == "40b283ca6892dba3ee93"  # Original 27-channel resting pose.
+    assert len(ALL) == 32
+    keys = ("resolve", "clench", "strain", "arm", "elbow")
+    take = sheet({
+        "frames": 4,
+        "tracks": {k: [[1, 0], [2, 1], [3, 0]] for k in keys},
+        "intensity": 0.65, "amplitude": 0.4,
+    }, "smoke")["frames"]
+    assert take["1"] == take["3"] == take["4"]
+    assert take["1"]["cel"] != take["2"]["cel"]
+    assert [take["2"]["pose"][k] for k in keys] == [0.65, 0.65, 0.65, 0.4, 0.4]
+    gx, gy = fixed_gaze((1, 1), (1, 5), rotation=-90, radius=3, offset=(2, 0), scale=(2, 2))
+    assert abs(gx - 0.5) < 1e-8 and abs(gy) < 1e-8
     return chart
 
 

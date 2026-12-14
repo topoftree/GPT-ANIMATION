@@ -3,13 +3,13 @@
 import hashlib
 import json
 import statistics
-from math import isfinite
+from math import atan2, cos, isfinite, radians, sin
 
 from ..first_light.flight import hermite, plan
 
-EYES = ("gaze_x", "gaze_y", "pupil", "blink", "upper", "lower", "squint")
+EYES = ("gaze_x", "gaze_y", "pupil", "blink", "upper", "lower", "squint", "resolve")
 BROWS = ("knit", "inside", "uneven")
-LIPS = ("press", "part", "tremor", "jaw")
+LIPS = ("press", "part", "tremor", "jaw", "clench", "strain")
 BODY = (
     "breath",
     "pitch",
@@ -24,9 +24,12 @@ BODY = (
     "cloth",
     "hose",
     "gear",
+    "arm",
+    "elbow",
 )
 FACE = EYES + BROWS + LIPS
 ALL = FACE + BODY
+EXTENDED = frozenset(("resolve", "clench", "strain", "arm", "elbow"))
 LIMITS = {k: [0, 1] for k in ALL}
 LIMITS.update(
     {
@@ -49,7 +52,7 @@ LIMITS.update(
         )
     }
 )
-LIMITS.update(pitch=[-3, 3], yaw=[-2.5, 2.5], lean=[-2, 2])
+LIMITS.update(pitch=[-3, 3], yaw=[-2.5, 2.5], lean=[-2.5, 2.5])
 FACS = {
     "orient": {"upper": 0.62, "inside": 0.18},  # AU5 + trace AU1
     "concern": {"knit": 0.59, "inside": 0.64, "uneven": 0.32},  # AU4 + AU1
@@ -58,6 +61,22 @@ FACS = {
     "guard": {"squint": 0.73, "lower": 0.55},  # AU7
     "blink": {"blink": 1},
 }  # AU45
+
+
+def fixed_gaze(eye, target, *, rotation=0, radius=1, offset=(0, 0), scale=(1, 1)):
+    """Resolve a projected target into local gaze controls before the score limits.
+
+    Use consistent screen units. Rotation is the counter-rotation in degrees.
+    Offset includes the neutral pupil displacement and any yaw correction.
+    """
+    dx, dy = target[0] - eye[0], target[1] - eye[1]
+    if (dx == 0 and dy == 0) or radius <= 0 or not all(scale):
+        raise ValueError("Expected a distinct target, positive radius and nonzero gaze scales")
+    angle = atan2(dy, dx) + radians(rotation)
+    return (
+        (radius * cos(angle) - offset[0]) / scale[0],
+        (radius * sin(angle) - offset[1]) / scale[1],
+    )
 
 
 # Importer for optional raw data: protect keyed beats from the median filter,
@@ -195,7 +214,11 @@ def sheet(score, version, samples=4, light=None):
     for frame, pose in enumerate(bake(score, light), 1):
         if not all(map(isfinite, pose.values())):
             raise ValueError(f"Non-finite control at frame {frame}")
-        key = {"geometry": pose, "stage": [version, samples]}
+        # Reuse old drawing IDs when the five extra controls are all at rest.
+        geometry = pose
+        if not any(pose[k] for k in EXTENDED):
+            geometry = {k: v for k, v in pose.items() if k not in EXTENDED}
+        key = {"geometry": geometry, "stage": [version, samples]}
         signature = hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:20]
         data["frames"][str(frame)] = {"cel": signature, "pose": pose}
     return data

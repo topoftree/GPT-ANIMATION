@@ -30,10 +30,10 @@ Frame numbers start at 1. Each row of `frames` in the output contains a `pose` a
 
 | Group | Controls |
 | --- | --- |
-| Eyes | `gaze_x`, `gaze_y`, `pupil`, `blink`, `upper`, `lower`, `squint` |
+| Eyes | `gaze_x`, `gaze_y`, `pupil`, `blink`, `upper`, `lower`, `squint`, `resolve` |
 | Brows | `knit`, `inside`, `uneven` |
-| Mouth | `press`, `part`, `tremor`, `jaw` |
-| Posture | `breath`, `pitch`, `yaw`, `retreat`, `shoulder`, `lean`, `brace`, `hold`, `swallow` |
+| Mouth | `press`, `part`, `tremor`, `jaw`, `clench`, `strain` |
+| Posture | `breath`, `pitch`, `yaw`, `retreat`, `shoulder`, `lean`, `brace`, `hold`, `swallow`, `arm`, `elbow` |
 | Secondary motion | `hair`, `cloth`, `hose`, `gear` |
 
 Pitch, yaw and lean use degrees. The rest use normalized weights. See [the limits and FACS-inspired phrases](acting.py) for signed ranges and combinations. Positive pupil values mean contraction. Give a tremor or a secondary movement an explicit return key to end it.
@@ -42,6 +42,21 @@ Pitch, yaw and lean use degrees. The rest use normalized weights. See [the limit
 - `intensity`, `amplitude` and `asymmetry` scale facial expression, body motion and brow imbalance. Blink and pupil have independent weights. Use `gain`, `limits` and `mute` to adjust individual channels.
 - `raw` accepts one sample per frame per channel. `median_radius` and `noise_floor` filter samples. `protect` preserves chosen frames. Use `exposures` for a list of allowed drawing changes beginning at frame 1.
 - Optional `iris_response` uses `latency` and `step` in frames, a light threshold `toe`, a positive `range` and `gain`. Pass a custom `light(frame)` callback to `sheet` to replace the First Light curve.
+
+## Direct the gaze and jaw
+
+Use `resolve` for a focused lid shape, `clench` for dental contact and `strain` for the pull of the cheek and its tension lines. Key `arm` and `elbow` separately to let the elbow trail the shoulder. All five weights run from 0 to 1. When they are zero, the compiler preserves drawing IDs from the earlier 27-channel system. The adapter reads older actions with these channels at rest. Change the edition if you revise the underlying geometry.
+
+For a fixed target, project the eye pivot and target into the same camera plane at each pose. Give `fixed_gaze` the angular correction in degrees that undoes the head and torso rotation in that plane. Supply the pupil radius of travel, neutral displacement including yaw, and displacement per unit of each gaze control in the same units as the projected coordinates.
+
+```python
+from pipelines.performance import fixed_gaze
+
+gx, gy = fixed_gaze((20, 10), (60, 15), rotation=2, radius=3,
+                    offset=(2, 0), scale=(2, 2))
+```
+
+Use the resulting pairs as `gaze_x` and `gaze_y` tracks. The score compiler applies the control limits. Supply your own eyelid, bite and arm shapes on the rig.
 
 ## Bind a Blender scene
 

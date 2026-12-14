@@ -13,7 +13,7 @@ Blender supplies the geometry, camera and lighting passes. The Python and C++ co
 
 ## Character performance
 
-The [performance module](pipelines/performance/) turns sparse direction into 27 channels of stepped facial and body animation. A gaze can shift before the head follows. A held expression can share a drawing across multiple frames while light and reflections continue at full speed. Use the optional Blender adapter to drive your own shape keys and check that the paint and lighting scenes agree.
+The [performance module](pipelines/performance/) turns sparse direction into 32 channels of stepped facial and body animation. Keep the gaze on a fixed target as the head turns, tighten the jaw independently of the cheek and time the elbow to follow the upper arm. A held expression can share a drawing across multiple frames while light and reflections continue at full speed. Use the optional Blender adapter to drive your own shape keys and check that the paint and lighting scenes agree.
 
 Production rigs, models, shot scores and rendered media stay private. The checks below use synthetic inputs.
 
