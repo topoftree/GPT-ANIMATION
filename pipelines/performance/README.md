@@ -143,6 +143,12 @@ The [shot file](../../examples/expressions/shot.json) names the character, view,
 | Gaze and pupil | Set `gaze_x`, `gaze_y` and `pupil` in the destination score. |
 | Body and secondary motion | Keep these 15 controls on the destination score. |
 
+## Multiview expressions v2
+
+Call [`views.direct(library_data, registration, shot, targets=None)`](views.py) to compile a score once and select several calibrated views. The returned `Take` contains the original 32-channel score, per-frame values with an extra `smile`, the requested view bindings and per-view drawing IDs. Frame 1 corresponds to index 0. Change a view's binding or revision to invalidate only its own drawing IDs.
+
+Run [the two-view example](../../examples/expressions/multiview.py) with `python3 -m examples.expressions.multiview` from the repository root. See the [multiview stage guide](multiview/) for registration, Blender rendering and the optional six-view selector.
+
 ## Blender Expressions sidebar
 
 Build the ZIP using Python's standard library from the repository root. The builder includes the adapter, expression compiler, license and a synthetic take. It requires a new output path.
@@ -166,6 +172,6 @@ The sidebar works on the [performance controller](blender.py). Connect a charact
 The first check uses the standard library. The optional second check builds a temporary add-on, registers it in a background Blender process, captures both assets and checks the new Action and the preserved original.
 
 ```sh
-python3 -m unittest pipelines.performance.test_library
+python3 -m unittest pipelines.performance.test_library pipelines.performance.test_views
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P pipelines/performance/check_addon.py
 ```

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-15 · Multiview expressions v2
+
+Direct one performance across several registered views. [Try the two-view example](README.md#direct-several-views) or [set up a Blender stage](pipelines/performance/multiview/).
+
+### Added
+
+- Compile a shot once with `views.direct`. Each view has its own drawing IDs, revision and binding. Character, source view and fps checks remain in force.
+- Map named poses to smile weights. Stepped timing, duration and weight follow the pose cue. Partial edits, blinks and lip tremors preserve the current smile.
+- Build native Blender ink meshes for eyelids, brows, irises, mouth openings and teeth. Render a grid, a single camera or a full-resolution transparent overlay.
+- Install an optional Chinese Blender sidebar to switch the six cameras and key the eight-pose selector on a compatible stage.
+- Check the score with a synthetic example and four new regression tests. Blender checks cover the saved chart, camera dimensions, visibility and stepped keys.
+
+### Compatibility
+
+The v1 library, controller and shot formats retain their 32 tracks. The new `expression-views/2` registration holds drawing-specific data separately. The public package includes code and a synthetic example. Artists supply calibrated originals, pose libraries and production shots.
+
 ## 2026-12-14 · Expression library v1
 
 A saved expression can now travel between shots of the same character and view. [Run the 24-frame example](README.md#reuse-a-performance) or [try the Blender sidebar](pipelines/performance/README.md#blender-expressions-sidebar).

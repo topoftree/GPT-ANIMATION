@@ -2,7 +2,7 @@
 
 **Rendering, cinematic lighting and selective character performance for hand-drawn cel animation in Blender, developed with GPT-6.3.**
 
-[Expression library v1](#reuse-a-performance) · [Blender sidebar](pipelines/performance/README.md#blender-expressions-sidebar) · [Changelog](CHANGELOG.md)
+[Multiview expressions v2](#direct-several-views) · [Expression library v1](#reuse-a-performance) · [Blender sidebar](pipelines/performance/README.md#blender-expressions-sidebar) · [Changelog](CHANGELOG.md)
 
 ![A pilot in an orange pressure suit stands beside a sunlit rail against black space.](docs/screenshots/sunward.jpg)
 
@@ -38,6 +38,20 @@ The [performance module](pipelines/performance/) turns sparse direction into 32 
 
 The screenshots illustrate the production workflow. The rigs, models, shot scores and full-resolution production files remain private. The checks below use synthetic inputs.
 
+### Direct several views
+
+**Multiview expressions v2** applies one performance to a set of calibrated drawings. A blink lands on the same frame in a front view and a profile, while each view keeps its own eyelid contours and visible eye count. A separate smile value preserves compatibility with the 32 original tracks.
+
+Run the [two-view example](examples/expressions/multiview.py) from the repository root with Python 3.12.
+
+```sh
+python3 -m examples.expressions.multiview
+```
+
+On frame 12 both views close their eyes and hold a smile of 0.60. Their drawing IDs differ. The example uses synthetic registrations and runs without artwork or Blender.
+
+The [Blender 4.3 guide](pipelines/performance/multiview/) covers the six-camera stage, optional [Chinese sidebar ZIP](pipelines/performance/multiview/Orbital-Multiview-v2.zip), pose keys and transparent overlays. Rendering requires your own registered artwork and shot data. The stage switches among fixed views.
+
 ### Reuse a performance
 
 The **expression library v1** saves a pose or a timed clip once and recalls it in other shots of the same character and view. For example, a character can raise a brow and blink while looking left, then repeat both beats more slowly while looking right. The second shot keeps its own gaze, pupil response and body motion.
@@ -63,6 +77,7 @@ For Blender 4.3, run `python3 -m pipelines.performance.build_addon GPT-Expressio
 | [Ink](pipelines/ink/ink.py) | One multilayer EXR with color, depth and normals | A transparent PNG with outlines, stepped shading and paper grain |
 | [Performance](pipelines/performance/) | Sparse JSON control tracks or sampled motion | Exposure IDs, pose values and optional Blender controls |
 | [Expression library](pipelines/performance/library.py) | A source performance and shot cues | Reusable JSON assets, a directed score or a new Blender Action |
+| [Multiview expressions](pipelines/performance/multiview/) | A library, shot cues and calibrated views | Synchronized drawing IDs, a Blender stage or registered RGBA overlays |
 | [First Light](pipelines/first_light/) | A base plate, optional keyed drawings and an RGBA light pass per frame | A fixed-camera lighting sequence and a silent H.264 master |
 | [Ingress](pipelines/ingress/) | A still plate, an RGB light pass per frame and your own audio for the sound mix | A moving optical composite with sound and a silent master |
 
@@ -74,7 +89,7 @@ The tested environment is Linux with Python 3.12, g++ with C++17 and OpenMP supp
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest pipelines.performance.test_library
+python -m unittest pipelines.performance.test_library pipelines.performance.test_views
 python check_pipeline.py
 ```
 
