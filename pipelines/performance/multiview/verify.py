@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Reopen a stage with automatic execution off, verify selectors and frame charts."""
 from pathlib import Path
 import sys

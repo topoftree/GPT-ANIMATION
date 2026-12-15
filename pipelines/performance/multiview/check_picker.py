@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Run in Blender 4.3 on Studio.blend or Motion.blend with -P. Does not save."""
 import sys
 from pathlib import Path

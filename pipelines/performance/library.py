@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Portable stepped expression poses and timed clips. No Blender dependencies."""
 
 import argparse

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Encode matching full and silent masters with BT.709 metadata."""
 
 from pathlib import Path

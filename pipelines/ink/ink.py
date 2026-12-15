@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Ink and halftone rendering. EXR input is scene-linear premultiplied RGBA.
 The optical/ink stages run in display RGB, on a 0–255 working scale."""
 

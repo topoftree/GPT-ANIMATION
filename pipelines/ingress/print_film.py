@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Register the two Blender exposures to the animated camera and print in linear light."""
 
 from pathlib import Path

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Encode the five-second silent, progressive BT.709 master."""
 
 from pathlib import Path

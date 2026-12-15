@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Optional Blender 4.3 adapter. Create independent controls without changing existing animation."""
 
 from .acting import ALL, BODY, EXTENDED, LIMITS

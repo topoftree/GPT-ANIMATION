@@ -1,0 +1,23 @@
+GPT-ANIMATION Blender add-ons
+Copyright (C) 2026 topoftree and the GPT-ANIMATION contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This add-on is free software. You may redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your
+option) any later version.
+
+This add-on is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY, without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+more details.
+
+The accompanying LICENSE contains the full text of version 3. Another
+copy is available at https://www.gnu.org/licenses/gpl-3.0.html.
+
+The grant covers the Python sources in this archive and any bundled
+synthetic example data. The archive contains the editable source.
+Build scripts and development files are available in the project at
+https://github.com/topoftree/GPT-ANIMATION/tree/main/pipelines/performance
+
+Blender and separately supplied artwork remain under their own terms.

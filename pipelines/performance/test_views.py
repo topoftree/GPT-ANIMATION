@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Verify multiview scores without Blender or production artwork."""
 import unittest
 from copy import deepcopy

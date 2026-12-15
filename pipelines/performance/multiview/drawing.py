@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Parameterized ink geometry in the coordinates of each original drawing.
 
 All returned faces are solid polygons. The iris, teeth and tongue are clipped

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Synthetic, rig-independent expression regressions. Run with unittest."""
 
 from copy import deepcopy

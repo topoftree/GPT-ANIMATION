@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Rig-independent facial and secondary motion scores, with one-based timing."""
 
 import hashlib
@@ -5,7 +7,7 @@ import json
 import statistics
 from math import atan2, cos, isfinite, radians, sin
 
-from ..first_light.flight import hermite, plan
+from .curves import hermite, pupil_light
 
 EYES = ("gaze_x", "gaze_y", "pupil", "blink", "upper", "lower", "squint", "resolve")
 BROWS = ("knit", "inside", "uneven")
@@ -142,7 +144,7 @@ def bake(score, light=None):
     """Sample a sparse score on discrete exposure times, leaving light on ones."""
     cfg = validate(score)
     if light is None:
-        light = lambda f: plan(f)["light"]
+        light = pupil_light
     tracks = cfg["tracks"]
     groups = cfg.get("phrases", {})
     take = []

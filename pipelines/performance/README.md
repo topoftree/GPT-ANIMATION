@@ -149,13 +149,27 @@ Call [`views.direct(library_data, registration, shot, targets=None)`](views.py) 
 
 Run [the two-view example](../../examples/expressions/multiview.py) with `python3 -m examples.expressions.multiview` from the repository root. See the [multiview stage guide](multiview/) for registration, Blender rendering and the optional six-view selector.
 
-## Blender Expressions sidebar
+## Add-on packages and licenses
 
-Build the ZIP using Python's standard library from the repository root. The builder includes the adapter, expression compiler, license and a synthetic take. It requires a new output path.
+Both installable ZIPs include editable Python source, a `NOTICE.txt` granting [GPL-3.0-or-later](../../LICENSES/GPL-3.0-or-later.txt), and the full GPL v3 text in `LICENSE`. This follows the license example in [Blender 4.3.2's extension template](https://github.com/blender/blender/blob/v4.3.2/scripts/templates_toml/blender_manifest.toml). The packages use Blender's classic add-on format.
+
+| Download | Package contents |
+| --- | --- |
+| [GPT-Expressions-v1.zip](GPT-Expressions-v1.zip) · 1.0.1 | Expressions sidebar, controller, curve sampler, Blender adapter, expression compiler, package initializers and synthetic take |
+| [Orbital-Multiview-v2.zip](multiview/Orbital-Multiview-v2.zip) · 2.0.1 | Six-view pose and camera sidebar. Supply a compatible Blender stage separately. |
+
+You may use these add-ons commercially, charge for copies and redistribute the source under the GPL. Keep the notices and follow the GPL's distribution requirements. The standalone optical printers and ink tools run in separate processes and retain their [own terms](../../LICENSE). The archives contain no production artwork or standalone render tools.
+
+For a new distribution, use the current packages. The original v1 builder copied the repository-wide PolyForm notice and a complete optical timing module. The earlier v2 ZIP omitted the license. Rebuild both archives from the repository root using new output paths.
 
 ```sh
 python3 -m pipelines.performance.build_addon GPT-Expressions-v1.zip
+python3 -m pipelines.performance.build_addon --addon v2 Orbital-Multiview-v2.zip
 ```
+
+## Blender Expressions sidebar
+
+Use the v1 ZIP above for expression capture and playback. The [multiview guide](multiview/) covers the separate v2 selector.
 
 1. In Blender 4.3, open **Edit → Preferences → Add-ons**, choose **Install from Disk** in the dropdown and select the ZIP. Enable **GPT-ANIMATION Expressions**. In the 3D Viewport press **N** and open **Expressions**.
 2. Set the scene to 24 fps and frames 1–24. Leave **Character** as `demo` and **View** as `front`. Choose a writable absolute path ending in `.json` for **Library**. The first capture creates this file. To use an existing library, match its character, view and frame rate and click **Load Library**.
@@ -172,6 +186,6 @@ The sidebar works on the [performance controller](blender.py). Connect a charact
 The first check uses the standard library. The optional second check builds a temporary add-on, registers it in a background Blender process, captures both assets and checks the new Action and the preserved original.
 
 ```sh
-python3 -m unittest pipelines.performance.test_library pipelines.performance.test_views
+python3 -m unittest pipelines.performance.test_library pipelines.performance.test_views pipelines.performance.test_addons
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P pipelines/performance/check_addon.py
 ```

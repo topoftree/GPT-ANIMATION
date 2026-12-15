@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Run a two-view expression score with no artwork or Blender installation."""
 import json
 from pathlib import Path

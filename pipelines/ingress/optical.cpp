@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 // INGRESS. Optical printer for an EEVEE exposure and a live Cycles return.
 // Film units are mm at a 1280 x 720 camera gate, independent of output size.
 #include <algorithm>

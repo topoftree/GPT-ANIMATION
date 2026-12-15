@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Smoke test each standalone compositor using temporary numeric test inputs."""
 
 import json

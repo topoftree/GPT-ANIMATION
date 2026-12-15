@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Build and render a multiview cel stage with native Blender meshes and exposure keys."""
 import argparse
 import hashlib

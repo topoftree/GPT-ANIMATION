@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 · Blender package licenses · 1.0.1 and 2.0.1
+
+- The [component license map](LICENSE) covers Blender and performance code under GPL-3.0-or-later. The standalone First Light, Ingress and Ink tools retain PolyForm Noncommercial 1.0.0. Original preview artwork retains CC BY-NC 4.0 within the stated rights.
+- Rebuilt [Expressions 1.0.1](pipelines/performance/GPT-Expressions-v1.zip) and [Multiview 2.0.1](pipelines/performance/multiview/Orbital-Multiview-v2.zip). Each archive carries its source, a GPL notice and the full license text. Replace earlier ZIPs before redistributing the add-ons.
+- Isolated the controller's interpolation and pupil reference curve from the First Light optical model. The v1 builder now packages only the required performance files and synthetic demo. The same builder handles the v2 sidebar with `--addon v2`.
+- Added archive checks for exact contents, source parity and license notices. The controller and shot formats are unchanged.
+
 ## 2026-12-15 · Multiview expressions v2
 
 Direct one performance across several registered views. [Try the two-view example](README.md#direct-several-views) or [set up a Blender stage](pipelines/performance/multiview/).

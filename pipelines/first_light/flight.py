@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """A distant light expands into shot from the right. All coordinates use the V3 camera gate."""
 
 from math import sqrt, atan

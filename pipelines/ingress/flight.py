@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Optical path and lens timing for the five second shot. Layout space is in mm."""
 
 from math import sqrt, sin, pi

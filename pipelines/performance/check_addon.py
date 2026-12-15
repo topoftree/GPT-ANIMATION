@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Blender background check. Build and exercise the add-on in a temporary directory."""
 
 import json

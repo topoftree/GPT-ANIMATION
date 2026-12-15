@@ -1,9 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Blender 4.3 sidebar entry point for the archive produced by build_addon."""
 
 bl_info = {
     "name": "GPT-ANIMATION Expressions",
     "author": "GPT-ANIMATION",
-    "version": (1, 0, 0),
+    "version": (1, 0, 1),
     "blender": (4, 3, 0),
     "category": "Animation",
     "location": "3D View > Sidebar > Expressions",

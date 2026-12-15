@@ -54,7 +54,9 @@ The example's minimal bindings illustrate timing only. [studio.py](studio.py) ch
 
 ## Switch cameras and key poses
 
-Download [Orbital-Multiview-v2.zip](Orbital-Multiview-v2.zip). The ZIP contains the [sidebar source](orbital_multiview/__init__.py). In Blender 4.3 select **Edit → Preferences → Add-ons → Install from Disk**, enable the add-on, then press **N** in a 3D Viewport and open **表情库 → 主角 · 六视角**.
+Download [Orbital-Multiview-v2.zip](Orbital-Multiview-v2.zip) (2.0.1). It contains the [sidebar source](orbital_multiview/__init__.py), the GPL v3 license and a GPL-3.0-or-later notice. See [package contents and rebuild commands](../README.md#add-on-packages-and-licenses). The [artwork terms](../../../LICENSE) apply separately to example images.
+
+In Blender 4.3 select **Edit → Preferences → Add-ons → Install from Disk**, enable the add-on, then press **N** in a 3D Viewport and open **表情库 → 主角 · 六视角**.
 
 The panel expects `left`, `front`, `right`, `above`, `below`, `side` in that order. On a compatible proof stage, set **Pose** on **00 • Pose selector** to 0 to follow the timeline. Values 1–8 select rest, alarm, clench, relief, closed eyes, held breath, joy and shielding. Click **记录当前表情** to insert a stepped key. Camera buttons change the active camera and switch the render size between a square and a 3 × 2 grid.
 

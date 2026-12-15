@@ -2,7 +2,7 @@
 
 **Rendering, cinematic lighting and selective character performance for hand-drawn cel animation in Blender, developed with GPT-6.3.**
 
-[Multiview expressions v2](#direct-several-views) · [Expression library v1](#reuse-a-performance) · [Blender sidebar](pipelines/performance/README.md#blender-expressions-sidebar) · [Changelog](CHANGELOG.md)
+[Multiview expressions v2](#direct-several-views) · [Expression library v1](#reuse-a-performance) · [Blender sidebar](pipelines/performance/README.md#blender-expressions-sidebar) · [Licenses](#license-and-credits) · [Changelog](CHANGELOG.md)
 
 ![A pilot in an orange pressure suit stands beside a sunlit rail against black space.](docs/screenshots/sunward.jpg)
 
@@ -79,7 +79,7 @@ python3 -m pipelines.performance expression-demo/score.json expression-demo/shee
 
 Open `expression-demo/sheet.json`. At frame 7 the brow reaches 75% of its original lift. At frame 12 the eyes close. All 24 frames retain the second shot's `gaze_x` of 0.25 and `pitch` of −1 degree.
 
-For Blender 4.3, run `python3 -m pipelines.performance.build_addon GPT-Expressions-v1.zip` and install that ZIP from disk. The [sidebar walkthrough](pipelines/performance/README.md#blender-expressions-sidebar) covers the demo controls, saving a take and applying it to a new Action. The [Python API guide](pipelines/performance/README.md#reuse-an-expression-in-another-shot) covers channel masks, timing and hand corrections.
+For Blender 4.3, download [GPT-Expressions-v1.zip](pipelines/performance/GPT-Expressions-v1.zip) or build it with `python3 -m pipelines.performance.build_addon GPT-Expressions-v1.zip`. The [sidebar walkthrough](pipelines/performance/README.md#blender-expressions-sidebar) covers the demo controls, saving a take and applying it to a new Action. The [Python API guide](pipelines/performance/README.md#reuse-an-expression-in-another-shot) covers channel masks, timing and hand corrections.
 
 ## Public tools
 
@@ -100,7 +100,7 @@ The tested environment is Linux with Python 3.12, g++ with C++17 and OpenMP supp
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest pipelines.performance.test_library pipelines.performance.test_views
+python -m unittest pipelines.performance.test_library pipelines.performance.test_views pipelines.performance.test_addons
 python check_pipeline.py
 ```
 
@@ -137,8 +137,14 @@ The Ingress encoder takes a user-supplied audio track and writes both `Ingress.m
 
 ## License and credits
 
-The standalone source is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). See its permitted purposes and notice requirements before reuse. It grants no general permission for commercial use. Third-party dependencies retain their own terms.
+Choose the license for the component you use. The [license map](LICENSE) lists the covered paths and exclusions.
 
-The original artwork in the screenshots is credited to **topoftree** and shared under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) to the extent the creator holds the relevant rights. Third-party designs and characters are excluded.
+| Component | License | What that means |
+| --- | --- | --- |
+| [Expression library](pipelines/performance/), both Blender add-ons, their bundled dependencies, synthetic examples and performance checks | [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt) | Commercial use and sale are allowed. When redistributing covered code, follow the GPL's license, notice and source requirements. |
+| Standalone [Ink](pipelines/ink/), [First Light](pipelines/first_light/) and [Ingress](pipelines/ingress/) tools | [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md) | These tools are source-available. Contact the project owner for a separate commercial license for uses outside the permitted purposes. |
+| Original [renders, screenshots and GIFs](docs/screenshots/) by **topoftree** | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | Credit the creator, link the source and license, indicate changes and use the covered artwork only for noncommercial purposes. Third-party rights are excluded. |
+
+The two [Blender downloads](pipelines/performance/README.md#add-on-packages-and-licenses) include their editable source, notices and the full GPL text. You can use the add-ons commercially without a separate fee. Your own renders depend on the rights in the assets you use. Third-party dependencies retain their own licenses.
 
 This project grew out of independent, unofficial animation studies inspired by Katsuhiro Otomo’s *Orbital Era*. The original creators and rights holders have no affiliation with this project and have not endorsed it. All rights in the original work, characters and designs remain with their respective holders. The software license grants no rights in earlier artwork, models, films, audio or production archives.

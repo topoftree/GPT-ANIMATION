@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Share a directed performance across explicitly calibrated drawing views.
 
 Compile the 32-channel score once. Renderer-specific expressions such as smile

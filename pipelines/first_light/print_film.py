@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Compose a held plate or stepped EEVEE exposures with the animated angular response in linear light."""
 
 from pathlib import Path

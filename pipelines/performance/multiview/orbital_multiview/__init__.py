@@ -1,9 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Small optional stage controls for Blender 4.3. No startup handlers or file writes."""
 bl_info = {
     "name": "Orbital Expressions · 六视角",
     "author": "OrbitalEra",
     "description": "在六视角工程中切换表情与相机，给表情选择器打阶梯关键帧",
-    "version": (2, 0, 0),
+    "version": (2, 0, 1),
     "blender": (4, 3, 0),
     "location": "3D 视图 → N → 表情库",
     "category": "Animation",
