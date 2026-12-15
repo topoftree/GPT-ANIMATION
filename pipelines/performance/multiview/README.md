@@ -2,6 +2,10 @@
 
 A performance sets the timing. A view registration locates the eyes, brows and lips in one drawing. The same blink can close two eyes in a front view and one eye in a profile. View changes are cuts between calibrated plates. Continuous head turns require additional drawings or a 3D rig.
 
+![A six-view Blender preview of the pilot blinking, looking up, holding their breath and smiling.](../../../docs/screenshots/expressions-six-views.gif)
+
+*Sunward III · 72 frames at 24 fps.* [Compare poses 02, 03 and 07 from the front and above](../../../README.md#direct-several-views).
+
 ## Try the timing system
 
 From the repository root, run the [synthetic example](../../../examples/expressions/multiview.py) and tests with Python 3.12.

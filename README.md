@@ -40,7 +40,18 @@ The screenshots illustrate the production workflow. The rigs, models, shot score
 
 ### Direct several views
 
-**Multiview expressions v2** applies one performance to a set of calibrated drawings. A blink lands on the same frame in a front view and a profile, while each view keeps its own eyelid contours and visible eye count. A separate smile value preserves compatibility with the 32 original tracks.
+**Multiview expressions v2** plays one performance across six calibrated views. Watch the pilot blink, glance up in surprise, hold their breath and ease into a smile.
+
+![Six synchronized views of the pilot blinking, reacting to a surprise and smiling in a three-second loop.](docs/screenshots/expressions-six-views.gif)
+
+*Sunward III · 72 frames at 24 fps.* The second blink starts just as the pilot relaxes. Watch the eyelids close together in the front view and the profile.
+
+| 02 · Alarm | 03 · Clench | 07 · Joy |
+| :---: | :---: | :---: |
+| ![Front view with raised brows, wide eyes and parted lips.](docs/screenshots/expressions-front-02.jpg) | ![Front view with knitted brows and clenched teeth.](docs/screenshots/expressions-front-03.jpg) | ![Front view with closed eyes and a broad smile.](docs/screenshots/expressions-front-07.jpg) |
+| ![High view with widened eyes under the helmet rim.](docs/screenshots/expressions-above-02.jpg) | ![High view with narrowed eyes and a tight jaw.](docs/screenshots/expressions-above-03.jpg) | ![High view with closed eyes and upturned mouth corners.](docs/screenshots/expressions-above-07.jpg) |
+
+*Blender pose selector.* Each column shows the same pose from the front and from above. In the lower row the helmet rim hides part of the brows, so the eyes and mouth carry more of the expression. The numbers match the selector in Blender.
 
 Run the [two-view example](examples/expressions/multiview.py) from the repository root with Python 3.12.
 
